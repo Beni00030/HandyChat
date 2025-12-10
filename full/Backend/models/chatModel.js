@@ -7,9 +7,7 @@ const chatSchema = new mongoose.model(
             name:String,
             message:String,
             to:String
-        }
-    )
-);
+        }));
 
 function saveMessage(userName, Message){
     chatSchema.create({name:userName,message:Message});
