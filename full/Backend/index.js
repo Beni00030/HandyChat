@@ -3,7 +3,7 @@ const http = require("http");
 const {Server} = require("socket.io");
 const mongoose = require("mongoose");
 const chatModel = require("./models/chatModel");
-const cors = require("cors");
+const connectionModel = require("./models/connectionModel");
 
 
 const config = require("./config/config");
@@ -23,11 +23,16 @@ mongoose.connect("mongodb://127.0.0.1:27017/HandyChat")
     .catch((err) => {console.log("MongoDB connection error:", err);});
 
 // Adat felvétele az adatbázisba csak egyszer
-firstRun = false;
+// firstRun = false;
 
-if (firstRun) {
-    config.addDefaultUser();
-}
+// if (firstRun) {
+//     config.addDefaultUser();
+//     config.addDefaultConnection();
+// }
+
+connectionModel.getAllConnections("Admin").then((msg) => {
+    console.log(msg);
+});
 
 var userMap = new Map();
 
